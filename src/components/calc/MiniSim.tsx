@@ -17,6 +17,13 @@ export default function MiniSim({ kind, lang = 'de', href, defaults = {}, lead =
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, defaults[i.id] ?? i.def])));
   const out = useMemo(() => spec.run(v), [v, spec]);
   const set = (id: string) => (x: number) => setV((o) => ({ ...o, [id]: x }));
+  const court = spec.inputs.length <= 2;
+  const detail = (<>
+    <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
+      {out.rows.map(([l, x]) => <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>)}
+    </tbody></table>
+    {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
+  </>);
   return (
     <div data-chrome data-mini={kind} className={`not-prose rechner-mini ${lead ? 'mb-8 mt-0' : 'my-8'} rounded-xl border border-navy-200 border-l-4 border-l-accent-600 bg-white p-4 sm:p-5`}>
       <p className="text-base font-semibold text-navy-900">{spec.title}</p>
@@ -26,14 +33,13 @@ export default function MiniSim({ kind, lang = 'de', href, defaults = {}, lead =
             ? <SelectField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} />
             : <NumberField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} lang={lang} plain={i.plain} />)}
         </form>
-        <div aria-live="polite" data-resultat className="rounded-lg bg-accent-50/60 p-4">
+        <div aria-live="polite" data-resultat className={`rounded-lg bg-accent-50/60 p-4 ${court ? 'max-sm:rounded-b-none' : ''}`}>
           <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
           <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900">{out.head[1]}</p>
-          <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
-            {out.rows.map(([l, x]) => <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>)}
-          </tbody></table>
-          {out.note && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
+          {!court && detail}
         </div>
+        {/* Formulaire court (1 ou 2 champs) : lignes de détail et note sous le champ et le chiffre, sur toute la largeur ; à côté, elles laissaient près de 300 px de vide. */}
+        {court && (out.rows.length > 0 || out.note) && <div className="rounded-lg bg-accent-50/60 px-4 pb-4 max-sm:-mt-5 max-sm:rounded-t-none sm:col-span-2 sm:pt-1">{detail}</div>}
       </div>
       {href && spec.cta && <a href={href} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{spec.cta} →</a>}
     </div>

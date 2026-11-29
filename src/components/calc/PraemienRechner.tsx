@@ -98,12 +98,13 @@ export default function PraemienRechner({ lang = 'de', methodHref, preset = {} }
               <NumberField id="pr-b2" label={tx(lang, 'Partner: vorletzter Bescheid', 'Partner: assessment before')} value={b2} onChange={setB2} unit="€" max={1000000} lang={lang} />
             </div>
           )}
-          <div className="grid grid-cols-3 gap-x-4 gap-y-4">
+          {/* Un champ par ligne sous 640 px : à trois par rangée, « November » était coupé sur un téléphone. */}
+          <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-3">
             <SelectField id="pr-k" label={tx(lang, 'Kinder unter 18', 'Children under 18')} value={k} onChange={setK} options={kinderOpt} />
             <SelectField id="pr-m" label={tx(lang, 'Zulassung', 'Registration')} value={mon} onChange={setMon} options={monate} />
             <SelectField id="pr-j" label={tx(lang, 'Jahr', 'Year')} value={jahr} onChange={setJahr} options={jahre} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
             <SelectField id="pr-mo" label={tx(lang, 'Modell', 'Model')} value={mod} onChange={waehle} options={modellOpt} />
             <NumberField id="pr-pr" label={tx(lang, 'Kaufpreis', 'Purchase price')} value={preis} onChange={(x) => { setPreis(x); setMod('frei'); }} unit="€" max={300000} lang={lang} />
           </div>
@@ -122,6 +123,9 @@ export default function PraemienRechner({ lang = 'de', methodHref, preset = {} }
           ]} />
           {e.plusKind > 0 && <p className="mt-2 text-sm text-navy-700">{tx(lang, `Mit einem weiteren Kind unter 18: ${f.eur(e.plusKind)} mehr.`, `With one more child under 18: ${f.eur(e.plusKind)} more.`)}</p>}
           {antrieb === 'phev' && <p className="mt-2 text-sm text-navy-700">{tx(lang, `Plug-in-Hybride nur mit höchstens ${F.phev_co2_max_g_km} g CO2/km oder mindestens ${F.phev_reichweite_min_km} km elektrischer Reichweite (Übereinstimmungsbescheinigung).`, `Plug-in hybrids only with at most ${F.phev_co2_max_g_km} g CO2/km or at least ${F.phev_reichweite_min_km} km electric range (certificate of conformity).`)}</p>}
+        </div>
+        {/* Notes, Rechenweg et boutons sous les deux colonnes : dans la colonne du résultat, ils laissaient 250 px de vide sous le formulaire. */}
+        <div className="mt-4 rounded-xl border border-accent-200 bg-accent-50/50 px-4 pb-4 pt-2 sm:px-5 lg:col-span-2 lg:mt-0">
           {modell && mod !== 'frei' && modell.gelesen && <p className="mt-2 text-xs text-navy-600">{tx(lang, `Listenpreis ${modell.version?.[lang]}, Herstellerangabe gelesen am ${datumText(modell.gelesen, 'de')}.`, `List price ${modell.version?.[lang]}, manufacturer figure read on ${datumText(modell.gelesen, 'en')}.`)}</p>}
           <Hinweis lang={lang} methodHref={methodHref} />
           <Rechenweg lang={lang} steps={steps} />

@@ -9,7 +9,7 @@ const code = `<iframe src="${SITE_URL}/embed/praemienrechner/${q}" title="Prämi
 const code2 = `<iframe src="${SITE_URL}/embed/thg-praemie/${q}" title="THG-Prämie" width="100%" height="900" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="E-Auto-Förderung Rechner einbinden: Prämie und THG" description="Binden Sie den Prämienrechner zur E-Auto-Förderung 2026 mit Preis nach Förderung oder den THG-Rechner kostenlos per iframe ein: Code kopieren, keine Cookies, zweisprachig." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau" class="mb-6">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Rechner zur E-Auto-Förderung einbinden</h1>
     <p class="mt-3 text-lg text-navy-700">Für Autoclubs, Stadtwerke, Gemeinden und Lokalredaktionen: einmal kopieren, Förderbeträge und Listenpreise aktualisieren sich von selbst.</p>
   </header>

@@ -7,8 +7,8 @@ const lang = 'de';
 const description = 'Schreiben Sie uns, wenn ein Förderbetrag oder Listenpreis veraltet ist, Ihr Zuwendungsbescheid vom Rechner abweicht, ein Modell fehlt oder Sie den Rechner einbinden möchten.';
 ---
 <PageLayout title={`Kontakt zu ${SITE_NAMES[lang]}: Fehler melden, Rechner einbinden`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Kontakt', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Kontakt</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Kontakt</h1>
     <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Antwort meist innerhalb einer Woche.</p>
     <h2>Ihr Bescheid weicht vom Rechner ab</h2>
     <p>Schicken Sie den Teilen-Link aus dem Rechner und die Zeile aus dem Zuwendungsbescheid, ohne Namen, Steuer-ID und Aktenzeichen. Häufig liegt der Unterschied an einem anderen Steuerjahr, an einem Kind, das nicht als förderrelevant gezählt wurde, oder an einer Person, die zum Haushalt gerechnet wurde. Liegt er bei uns, korrigieren wir und nehmen den Fall als Test auf.</p>

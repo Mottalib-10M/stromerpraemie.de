@@ -40,8 +40,8 @@ const MAX = betragTabelle(0, F.max_kinder, 'bev');
 const stufenLabel = (z: { von: number; bis: number }) => (z.von === 0 ? `${de ? 'bis' : 'up to'} ${$(z.bis)}` : `${$(z.von)} ${de ? 'bis' : 'to'} ${$(z.bis)}`);
 const top = M.modelle.filter((m) => m.preis).slice(0, 8);
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
-  <header class="mb-4">
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} outil>
+  <header slot="bandeau" class="mb-4">
     <p class="text-sm font-semibold uppercase tracking-wide text-accent-800">{de ? `Richtlinie vom ${datumText(F.richtlinie_datum, 'de')} · bis ${$(MAX)} je Haushalt` : `Guideline of ${datumText(F.richtlinie_datum, 'en')} · up to ${$(MAX)} per household`}</p>
     <h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-[2.5rem] md:leading-tight">{x.h1}</h1>
     <p class="mt-2 text-lg text-navy-700">{x.intro}</p>

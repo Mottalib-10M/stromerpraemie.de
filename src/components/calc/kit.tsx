@@ -103,6 +103,7 @@ export function Hinweis({ lang, methodHref, text }: { lang: L; methodHref?: stri
   );
 }
 
-export const kasten = 'mt-6 rounded-xl border border-accent-200 bg-accent-50/50 p-4 sm:p-5 lg:mt-0 lg:sticky lg:top-20';
+// Pas de sticky : le cadre du simulateur (rahmen) est en overflow-hidden, le résultat ne collait jamais et descendait de 5rem sous le haut du formulaire.
+export const kasten = 'mt-6 rounded-xl border border-accent-200 bg-accent-50/50 p-4 sm:p-5 lg:mt-0';
 export const rahmen = 'rechner not-prose overflow-hidden rounded-xl border border-navy-200 bg-white';
 export const raster = 'p-4 sm:p-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-start lg:gap-6';

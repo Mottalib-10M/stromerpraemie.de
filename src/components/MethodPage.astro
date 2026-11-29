@@ -25,7 +25,7 @@ const sources = Object.values(P.sources);
 const mitPreis = M.modelle.filter((m) => m.preis).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {de ? (
   <div class="prose prose-slate max-w-none">
     <p>Jeder Rechtswert steht in einer einzigen Parameterdatei, gelesen am <time datetime={P.retrieved_at}>{dt(P.retrieved_at)}</time>: die Richtlinie zur Förderung des Erwerbs neuer Elektrofahrzeuge vom {dx(F.richtlinie_datum)}, die Seiten des BAFA zu Voraussetzungen, Antrag und Nachweisen, das Einkommensteuergesetz und das Kraftfahrzeugsteuergesetz auf gesetze-im-internet.de, die 38. BImSchV und die Bekanntmachungen des Umweltbundesamts. Rechner und Texte lesen nur aus dieser Datei. Wir sind nicht das BAFA; verbindlich ist allein dessen Zuwendungsbescheid.</p>

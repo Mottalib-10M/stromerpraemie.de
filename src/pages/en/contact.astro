@@ -7,8 +7,8 @@ const lang = 'en';
 const description = 'Write to us if a grant amount or list price is out of date, your grant decision differs from the calculator, a model is missing or you would like to embed the calculator.';
 ---
 <PageLayout title={`Contact ${SITE_NAMES[lang]}: report an error, embed a calculator`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We usually reply within a week.</p>
     <h2>Your decision differs from the calculator</h2>
     <p>Send the share link from the calculator and the line from your grant decision, without your name, tax ID or file number. The difference often comes from a different tax year, a child that was not counted, or a person who was counted as part of the household. If the mistake is ours, we fix it and add the case as a test.</p>
