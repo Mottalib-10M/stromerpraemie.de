@@ -22,7 +22,7 @@ export default defineGuide({
   mini: 'kQuote',
   miniHref: 'thg-praemie',
   related: ['thg-praemie', 'kfz-steuer', 'wallbox', 'leasing'],
-  sources: ['bimschv38', 'ubaSchaetzwert', 'ubaThgWert', 'bundestagThg', 'uba'],
+  sources: ['bimschv38', 'ubaSchaetzwert', 'ubaThgWert', 'ubaSchaetzwert2027', 'ubaThgWert2027', 'bundestagThg', 'uba'],
   de: {
     slug: 'thg-quote',
     nav: 'THG-Quote',
@@ -59,6 +59,7 @@ ${h.table(['Größe', 'Wert 2026', 'Herkunft'], [
   ['Quote im Jahr 2040', h.pct(h.P.thg.quote_2040, 0), `Gesetzesbeschluss vom ${h.date(h.P.thg.bundestag_beschluss)}`],
 ], 'Rechengrößen der THG-Quote', ['l', 'r', 'l'])}
 <p>Der ${h.src('ubaThgWert', 'THG-Wert des Stroms')} beschreibt, wie viel Treibhausgas der deutsche Strommix je Energieeinheit verursacht. Je sauberer der Strom, desto größer der Abstand zu Benzin und Diesel und desto mehr Minderung bringt eine Kilowattstunde. Für den Halter spielt diese Größe keine direkte Rolle: Er verkauft eine Strommenge, keine Tonnen CO2. Eine Umrechnung in eingesparte Tonnen wäre hier eine Schätzung, die keine amtliche Stelle für einzelne Autos veröffentlicht.</p>
+<p>Für das Verpflichtungsjahr 2027 sind die neuen Werte schon bekannt gemacht. Der ${h.src('ubaSchaetzwert2027', 'Schätzwert ab 2027')} bleibt für einen Elektro-Pkw bei ${h.num(h.P.thg.schaetzwert_m1_kwh_2027)} kWh; für ein leichtes Nutzfahrzeug der Klasse N1 steigt er auf ${h.num(h.P.thg.schaetzwert_n1_kwh_2027)} kWh. Der ${h.src('ubaThgWert2027', 'THG-Wert des Stroms für 2027')} sinkt auf ${h.num(h.P.thg.thg_wert_strom_2027_kg_gj)} kg CO2-Äq. je GJ. Was ein Anbieter für 2027 zahlt, ist noch nicht bekannt.</p>
 <h2>Was das Gesetz von 2026 bedeutet</h2>
 <p>Am ${h.date(h.P.thg.bundestag_beschluss)} hat der ${h.src('bundestagThg', 'Bundestag')} das Gesetz zur Weiterentwicklung der Quote beschlossen. Es hebt die Pflicht der Mineralölunternehmen in Stufen an, bis auf ${h.pct(h.P.thg.quote_2040, 0)} im Jahr 2040. Eine höhere Pflicht bedeutet mehr Nachfrage nach Minderungen, also tendenziell stabilere Preise für Quoten. Ob sich das in den Prämien der kommenden Jahre zeigt, hängt aber auch davon ab, wie viele Elektroautos und andere Erfüllungsoptionen auf den Markt kommen. Die Werte für 2027 und später sind beschlossen und angekündigt, gelten aber jeweils erst in ihrem Jahr. In Ratgebern kursieren außerdem Angaben zu einem geänderten Faktor für Strom; einen amtlichen Text dazu gibt es nicht, deshalb rechnet diese Seite weiter mit dem Faktor ${h.P.thg.multiplikator_strom}.</p>
 <h2>Beispiel: Haushalt mit zwei Autos</h2>
@@ -122,6 +123,7 @@ ${h.table(['Item', '2026 value', 'Origin'], [
   ['Quota in 2040', h.pct(h.P.thg.quote_2040, 0), `Law passed on ${h.date(h.P.thg.bundestag_beschluss)}`],
 ], 'Figures behind the GHG quota', ['l', 'r', 'l'])}
 <p>The ${h.src('ubaThgWert', 'greenhouse gas value of electricity')} describes how much greenhouse gas the German power mix causes per unit of energy. The cleaner the power, the wider the gap to petrol and diesel, and the more reduction one kilowatt hour delivers. For you as keeper this number plays no direct part: you sell an amount of electricity, not tonnes of CO2. Turning it into tonnes saved for a single car would be an estimate that no official body publishes.</p>
+<p>The values for obligation year 2027 have already been published. The ${h.src('ubaSchaetzwert2027', 'flat value from 2027')} stays at ${h.num(h.P.thg.schaetzwert_m1_kwh_2027)} kWh for an electric car; for a light commercial vehicle (class N1) it rises to ${h.num(h.P.thg.schaetzwert_n1_kwh_2027)} kWh. The ${h.src('ubaThgWert2027', 'greenhouse gas value of electricity for 2027')} falls to ${h.num(h.P.thg.thg_wert_strom_2027_kg_gj)} kg CO2e per GJ. What providers will pay for 2027 is not yet known.</p>
 <h2>What the 2026 law means</h2>
 <p>On ${h.date(h.P.thg.bundestag_beschluss)} the ${h.src('bundestagThg', 'Bundestag')} passed the law developing the quota further. It raises the oil companies’ duty in steps to ${h.pct(h.P.thg.quote_2040, 0)} in 2040. A higher duty means more demand for reductions, which tends to support quota prices. Whether that shows up in payouts over the coming years also depends on how many electric cars and other compliance options enter the market. The values for 2027 onwards are passed and announced, but each applies only in its own year. Guides also mention a changed factor for electricity; there is no official text for that, so this page keeps working with a factor of ${h.P.thg.multiplikator_strom}.</p>
 <h2>Example: a household with two cars</h2>

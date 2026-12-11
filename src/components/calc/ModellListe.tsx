@@ -1,6 +1,6 @@
 /**
  * Nettopreis je Modell: Listenpreis der Hersteller (datiert) minus Förderung des Haushalts, dazu Bewilligungen der
- * E-Auto-Förderung je Modell (BAFA, Stand 1. Oktober 2026) und Neuzulassungen des KBA (FZ10, Januar bis September 2026).
+ * E-Auto-Förderung je Modell (BAFA, Stand M.bafa_stand) und Neuzulassungen des KBA (FZ10, Januar bis M.kba_bis_text).
  */
 import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
@@ -8,6 +8,7 @@ import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
 import { foerderung } from '../../lib/engine/foerderung';
 import M from '../../data/modelle.json';
+import { datumText } from '../../lib/engine/datum';
 import { readParams, num, str, updateURL } from '../../lib/url-state';
 import { Hinweis, rahmen, tx, fm, type L } from './kit';
 
@@ -61,7 +62,7 @@ export default function ModellListe({ lang = 'de', methodHref, preset = {} }: Pr
                 </tr>))}</tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-navy-600">{tx(lang, 'Listenpreise der Hersteller inkl. 19 % MwSt., ohne Überführung, gelesen am 19. Oktober 2026; Bewilligungen: BAFA, Stand 1. Oktober 2026; Neuzulassungen: Kraftfahrt-Bundesamt, FZ10 (Datenlizenz Deutschland, Namensnennung, dl-de/by-2-0). Händlerrabatte und Herstellerprämien sind nicht abgezogen.', 'Manufacturer list prices incl. 19% VAT, before delivery, read on 19 October 2026; approvals: BAFA as of 1 October 2026; registrations: Federal Motor Transport Authority, FZ10 (Data licence Germany, attribution 2.0). Dealer discounts and manufacturer bonuses are not deducted.')}</p>
+          <p className="mt-3 text-xs text-navy-600">{tx(lang, `Listenpreise der Hersteller inkl. 19 % MwSt., ohne Überführung, gelesen am ${datumText(M.preise_gelesen, 'de')}; Bewilligungen: BAFA, Stand ${datumText(M.bafa_stand, 'de')}; Neuzulassungen: Kraftfahrt-Bundesamt, FZ10 (Datenlizenz Deutschland, Namensnennung, dl-de/by-2-0). Händlerrabatte und Herstellerprämien sind nicht abgezogen.`, `Manufacturer list prices incl. 19% VAT, before delivery, read on ${datumText(M.preise_gelesen, 'en')}; approvals: BAFA as of ${datumText(M.bafa_stand, 'en')}; registrations: Federal Motor Transport Authority, FZ10 (Data licence Germany, attribution 2.0). Dealer discounts and manufacturer bonuses are not deducted.`)}</p>
           <Hinweis lang={lang} methodHref={methodHref} />
         </div>
       </div>

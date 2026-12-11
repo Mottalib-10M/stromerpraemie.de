@@ -1,12 +1,12 @@
 {
- "_quelle": "Generiert von scripts/build-modelle.py. KBA FZ10 (Datenlizenz Deutschland – Namensnennung 2.0, © Kraftfahrt-Bundesamt), BAFA-Statistik vom 1. Oktober 2026, Listenpreise der Hersteller.",
- "kba_bis_monat": 9,
+ "_quelle": "Generiert von scripts/build-modelle.py. KBA FZ10 (Datenlizenz Deutschland – Namensnennung 2.0, © Kraftfahrt-Bundesamt), BAFA-Statistik vom 1. Dezember 2026, Listenpreise der Hersteller.",
+ "kba_bis_monat": 11,
  "kba_bis_text": {
-  "de": "September 2026",
-  "en": "September 2026"
+  "de": "November 2026",
+  "en": "November 2026"
  },
- "kba_veroeffentlicht": "2026-10-07",
- "bafa_stand": "2026-10-01",
+ "kba_veroeffentlicht": "2026-12-07",
+ "bafa_stand": "2026-12-01",
  "preise_gelesen": "2026-10-19",
  "modelle": [
   {
@@ -20,7 +20,7 @@
    "reichweite": null,
    "quelle": null,
    "gelesen": null,
-   "bafa": 8297,
+   "bafa": 14808,
    "kba": [
     1119,
     1340,
@@ -30,9 +30,11 @@
     6023,
     299,
     1426,
-    8038
+    8038,
+    2534,
+    4583
    ],
-   "kba_summe": 29464
+   "kba_summe": 36581
   },
   {
    "id": "skoda-elroq",
@@ -48,7 +50,7 @@
    "reichweite": 453,
    "quelle": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
    "gelesen": "2026-10-19",
-   "bafa": 5710,
+   "bafa": 10053,
    "kba": [
     3121,
     3406,
@@ -58,9 +60,11 @@
     3315,
     3541,
     3038,
-    4182
+    4182,
+    3542,
+    916
    ],
-   "kba_summe": 30899
+   "kba_summe": 35357
   },
   {
    "id": "tesla-model-3",
@@ -73,7 +77,7 @@
    "reichweite": null,
    "quelle": null,
    "gelesen": null,
-   "bafa": 3845,
+   "bafa": 7167,
    "kba": [
     162,
     872,
@@ -83,37 +87,11 @@
     1708,
     56,
     1605,
-    4512
+    4512,
+    397,
+    1709
    ],
-   "kba_summe": 15069
-  },
-  {
-   "id": "leapmotor-t03",
-   "marke": "Leapmotor",
-   "name": "T03",
-   "antrieb": "bev",
-   "version": {
-    "de": "T03 Smart, 37,3 kWh",
-    "en": "T03 Smart, 37.3 kWh"
-   },
-   "preis": 18900,
-   "batterie": 37.3,
-   "reichweite": 275,
-   "quelle": "https://www.leapmotor.net/docs/default-source/t03-library/t03_preisliste_de.pdf",
-   "gelesen": "2026-10-19",
-   "bafa": 3561,
-   "kba": [
-    327,
-    566,
-    711,
-    593,
-    597,
-    1912,
-    1535,
-    731,
-    798
-   ],
-   "kba_summe": 7770
+   "kba_summe": 17175
   },
   {
    "id": "vw-id3",
@@ -129,7 +107,7 @@
    "reichweite": null,
    "quelle": "https://www.volkswagen.de/de/modelle/id3.html",
    "gelesen": "2026-10-19",
-   "bafa": 3541,
+   "bafa": 5937,
    "kba": [
     2405,
     2455,
@@ -139,93 +117,11 @@
     3514,
     2220,
     1467,
-    2425
+    2425,
+    2813,
+    3053
    ],
-   "kba_summe": 24352
-  },
-  {
-   "id": "hyundai-inster",
-   "marke": "Hyundai",
-   "name": "Inster",
-   "antrieb": "bev",
-   "version": {
-    "de": "Inster Select, 42 kWh",
-    "en": "Inster Select, 42 kWh"
-   },
-   "preis": 24650,
-   "batterie": 42,
-   "reichweite": 327,
-   "quelle": "https://www.hyundai.com/de/de/modelle/inster/varianten-und-preise.html",
-   "gelesen": "2026-10-19",
-   "bafa": 3337,
-   "kba": [
-    694,
-    918,
-    1315,
-    1520,
-    1423,
-    1187,
-    1294,
-    878,
-    890
-   ],
-   "kba_summe": 10119
-  },
-  {
-   "id": "bmw-ix1",
-   "marke": "BMW",
-   "name": "iX1",
-   "antrieb": "bev",
-   "version": {
-    "de": "iX1 eDrive20, 65,2 kWh",
-    "en": "iX1 eDrive20, 65.2 kWh"
-   },
-   "preis": 49400,
-   "batterie": 65.2,
-   "reichweite": 516,
-   "quelle": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1.pdf",
-   "gelesen": "2026-10-19",
-   "bafa": 2939,
-   "kba": [
-    961,
-    756,
-    1658,
-    2421,
-    1736,
-    2628,
-    2901,
-    2449,
-    1809
-   ],
-   "kba_summe": 17319
-  },
-  {
-   "id": "cupra-born",
-   "marke": "Cupra",
-   "name": "Born",
-   "antrieb": "bev",
-   "version": {
-    "de": "Born 140 kW, 58 kWh",
-    "en": "Born 140 kW, 58 kWh"
-   },
-   "preis": 39990,
-   "batterie": 58,
-   "reichweite": null,
-   "quelle": "https://www.cupra.com/de-de/fahrzeuge/born",
-   "gelesen": "2026-10-19",
-   "bafa": 2806,
-   "kba": [
-    1054,
-    1048,
-    1785,
-    1442,
-    1456,
-    1830,
-    1978,
-    1005,
-    1261
-   ],
-   "kba_summe": 12859
+   "kba_summe": 30218
   },
   {
    "id": "citroen-e-c3",
@@ -241,7 +137,7 @@
    "reichweite": 215,
    "quelle": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/09-26/Preisliste_C3_24-09-2026.pdf",
    "gelesen": "2026-10-19",
-   "bafa": 2513,
+   "bafa": 5872,
    "kba": [
     811,
     879,
@@ -251,9 +147,11 @@
     1457,
     1625,
     1722,
-    1073
+    1073,
+    1854,
+    2240
    ],
-   "kba_summe": 10667
+   "kba_summe": 14761
   },
   {
    "id": "dacia-spring",
@@ -269,7 +167,7 @@
    "reichweite": 246,
    "quelle": "https://www.dacia.de/hybrid-und-elektromodelle/neuer-spring.html",
    "gelesen": "2026-10-19",
-   "bafa": 2402,
+   "bafa": 5740,
    "kba": [
     133,
     111,
@@ -279,9 +177,131 @@
     1701,
     940,
     1418,
-    1897
+    1897,
+    1743,
+    1418
    ],
-   "kba_summe": 7649
+   "kba_summe": 10810
+  },
+  {
+   "id": "leapmotor-t03",
+   "marke": "Leapmotor",
+   "name": "T03",
+   "antrieb": "bev",
+   "version": {
+    "de": "T03 Smart, 37,3 kWh",
+    "en": "T03 Smart, 37.3 kWh"
+   },
+   "preis": 18900,
+   "batterie": 37.3,
+   "reichweite": 275,
+   "quelle": "https://www.leapmotor.net/docs/default-source/t03-library/t03_preisliste_de.pdf",
+   "gelesen": "2026-10-19",
+   "bafa": 5664,
+   "kba": [
+    327,
+    566,
+    711,
+    593,
+    597,
+    1912,
+    1535,
+    731,
+    798,
+    1048,
+    882
+   ],
+   "kba_summe": 9700
+  },
+  {
+   "id": "bmw-ix1",
+   "marke": "BMW",
+   "name": "iX1",
+   "antrieb": "bev",
+   "version": {
+    "de": "iX1 eDrive20, 65,2 kWh",
+    "en": "iX1 eDrive20, 65.2 kWh"
+   },
+   "preis": 49400,
+   "batterie": 65.2,
+   "reichweite": 516,
+   "quelle": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1.pdf",
+   "gelesen": "2026-10-19",
+   "bafa": 5327,
+   "kba": [
+    961,
+    756,
+    1658,
+    2421,
+    1736,
+    2628,
+    2901,
+    2449,
+    1809,
+    3215,
+    2950
+   ],
+   "kba_summe": 23484
+  },
+  {
+   "id": "hyundai-inster",
+   "marke": "Hyundai",
+   "name": "Inster",
+   "antrieb": "bev",
+   "version": {
+    "de": "Inster Select, 42 kWh",
+    "en": "Inster Select, 42 kWh"
+   },
+   "preis": 24650,
+   "batterie": 42,
+   "reichweite": 327,
+   "quelle": "https://www.hyundai.com/de/de/modelle/inster/varianten-und-preise.html",
+   "gelesen": "2026-10-19",
+   "bafa": 5139,
+   "kba": [
+    694,
+    918,
+    1315,
+    1520,
+    1423,
+    1187,
+    1294,
+    878,
+    890,
+    1343,
+    1267
+   ],
+   "kba_summe": 12729
+  },
+  {
+   "id": "cupra-born",
+   "marke": "Cupra",
+   "name": "Born",
+   "antrieb": "bev",
+   "version": {
+    "de": "Born 140 kW, 58 kWh",
+    "en": "Born 140 kW, 58 kWh"
+   },
+   "preis": 39990,
+   "batterie": 58,
+   "reichweite": null,
+   "quelle": "https://www.cupra.com/de-de/fahrzeuge/born",
+   "gelesen": "2026-10-19",
+   "bafa": 4760,
+   "kba": [
+    1054,
+    1048,
+    1785,
+    1442,
+    1456,
+    1830,
+    1978,
+    1005,
+    1261,
+    1398,
+    1409
+   ],
+   "kba_summe": 15666
   },
   {
    "id": "fiat-500e",
@@ -297,7 +317,7 @@
    "reichweite": 190,
    "quelle": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-500.pdf",
    "gelesen": "2026-10-19",
-   "bafa": 2137,
+   "bafa": 3562,
    "kba": [
     804,
     667,
@@ -307,37 +327,11 @@
     1027,
     786,
     752,
-    840
-   ],
-   "kba_summe": 7534
-  },
-  {
-   "id": "renault-5",
-   "marke": "Renault",
-   "name": "Renault 5",
-   "antrieb": "bev",
-   "version": {
-    "de": "Evolution 120 Urban Range, 40 kWh",
-    "en": "Evolution 120 Urban Range, 40 kWh"
-   },
-   "preis": 26290,
-   "batterie": 40,
-   "reichweite": null,
-   "quelle": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26.html",
-   "gelesen": "2026-10-19",
-   "bafa": 1963,
-   "kba": [
-    434,
-    543,
     840,
-    870,
-    818,
-    1066,
-    1066,
-    754,
-    722
+    968,
+    1291
    ],
-   "kba_summe": 7113
+   "kba_summe": 9793
   },
   {
    "id": "kia-ev3",
@@ -353,7 +347,7 @@
    "reichweite": 436,
    "quelle": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
    "gelesen": "2026-10-19",
-   "bafa": 1934,
+   "bafa": 3458,
    "kba": [
     575,
     637,
@@ -363,65 +357,11 @@
     979,
     951,
     1170,
-    1146
+    1146,
+    907,
+    1041
    ],
-   "kba_summe": 7354
-  },
-  {
-   "id": "cupra-tavascan",
-   "marke": "Cupra",
-   "name": "Tavascan",
-   "antrieb": "bev",
-   "version": {
-    "de": "Tavascan Endurance, 58 kWh",
-    "en": "Tavascan Endurance, 58 kWh"
-   },
-   "preis": 49900,
-   "batterie": 58,
-   "reichweite": 441,
-   "quelle": "https://www.cupraofficial.de/content/dam/countries/de/cupra-website/pdf/preisliste/cars-models-pricelist-KR1-NA-NA-NA.pdf",
-   "gelesen": "2026-10-19",
-   "bafa": 1687,
-   "kba": [
-    826,
-    462,
-    1936,
-    1415,
-    1370,
-    2159,
-    1059,
-    516,
-    687
-   ],
-   "kba_summe": 10430
-  },
-  {
-   "id": "ford-explorer",
-   "marke": "Ford",
-   "name": "Explorer",
-   "antrieb": "bev",
-   "version": {
-    "de": "Explorer Style, 58 kWh",
-    "en": "Explorer Style, 58 kWh"
-   },
-   "preis": 39900,
-   "batterie": 58,
-   "reichweite": 444,
-   "quelle": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/PL_Ford_Explorer_g%C3%BCltig_ab_01.04.2026_Bestellnummer_DE20260121_final_s.pdf",
-   "gelesen": "2026-10-19",
-   "bafa": 1543,
-   "kba": [
-    377,
-    603,
-    897,
-    877,
-    523,
-    1172,
-    1767,
-    1514,
-    1010
-   ],
-   "kba_summe": 8740
+   "kba_summe": 9302
   },
   {
    "id": "kia-ev2",
@@ -437,7 +377,7 @@
    "reichweite": 317,
    "quelle": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV2-Preisliste.pdf",
    "gelesen": "2026-10-19",
-   "bafa": 1443,
+   "bafa": 3377,
    "kba": [
     0,
     0,
@@ -447,140 +387,11 @@
     747,
     1119,
     1371,
-    1192
+    1192,
+    1387,
+    874
    ],
-   "kba_summe": 5785
-  },
-  {
-   "id": "byd-seal-u-dmi",
-   "marke": "BYD",
-   "name": "Seal U DM-i",
-   "antrieb": "phev",
-   "version": null,
-   "preis": null,
-   "batterie": null,
-   "reichweite": null,
-   "quelle": null,
-   "gelesen": null,
-   "bafa": 1436,
-   "kba": [
-    458,
-    852,
-    959,
-    1042,
-    1230,
-    1782,
-    1821,
-    1280,
-    1867
-   ],
-   "kba_summe": 11291
-  },
-  {
-   "id": "byd-dolphin-surf",
-   "marke": "BYD",
-   "name": "Dolphin Surf",
-   "antrieb": "bev",
-   "version": null,
-   "preis": null,
-   "batterie": null,
-   "reichweite": null,
-   "quelle": null,
-   "gelesen": null,
-   "bafa": 1388,
-   "kba": [
-    833,
-    1220,
-    409,
-    532,
-    504,
-    485,
-    360,
-    295,
-    383
-   ],
-   "kba_summe": 5021
-  },
-  {
-   "id": "ford-puma",
-   "marke": "Ford",
-   "name": "Puma Gen-E",
-   "antrieb": "bev",
-   "version": {
-    "de": "Puma Gen-E, 46,8 kWh",
-    "en": "Puma Gen-E, 46.8 kWh"
-   },
-   "preis": 36900,
-   "batterie": 46.8,
-   "reichweite": 419,
-   "quelle": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf",
-   "gelesen": "2026-10-19",
-   "bafa": 1338,
-   "kba": [
-    113,
-    360,
-    512,
-    597,
-    297,
-    757,
-    954,
-    974,
-    705
-   ],
-   "kba_summe": 5269
-  },
-  {
-   "id": "fiat-grande-panda",
-   "marke": "Fiat",
-   "name": "Grande Panda Elektro",
-   "antrieb": "bev",
-   "version": null,
-   "preis": null,
-   "batterie": null,
-   "reichweite": null,
-   "quelle": null,
-   "gelesen": null,
-   "bafa": 1325,
-   "kba": [
-    244,
-    250,
-    235,
-    324,
-    487,
-    555,
-    659,
-    620,
-    512
-   ],
-   "kba_summe": 3886
-  },
-  {
-   "id": "leapmotor-b10",
-   "marke": "Leapmotor",
-   "name": "B10",
-   "antrieb": "bev",
-   "version": {
-    "de": "B10, Einstiegsversion",
-    "en": "B10, entry version"
-   },
-   "preis": 32900,
-   "batterie": null,
-   "reichweite": null,
-   "quelle": "https://www.leapmotor.net/de-de/modelle/b10",
-   "gelesen": "2026-10-19",
-   "bafa": 1268,
-   "kba": [
-    208,
-    297,
-    298,
-    424,
-    303,
-    358,
-    415,
-    714,
-    1054
-   ],
-   "kba_summe": 4071
+   "kba_summe": 8046
   },
   {
    "id": "renault-twingo",
@@ -596,7 +407,7 @@
    "reichweite": 262,
    "quelle": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch.html",
    "gelesen": "2026-10-19",
-   "bafa": 1257,
+   "bafa": 3321,
    "kba": [
     0,
     25,
@@ -606,42 +417,193 @@
     759,
     1295,
     1363,
-    1425
+    1425,
+    1026,
+    1324
    ],
-   "kba_summe": 5658
+   "kba_summe": 8008
   },
   {
-   "id": "renault-4",
+   "id": "renault-5",
    "marke": "Renault",
-   "name": "Renault 4",
+   "name": "Renault 5",
    "antrieb": "bev",
    "version": {
-    "de": "Renault 4, Einstiegspreis",
-    "en": "Renault 4, entry price"
+    "de": "Evolution 120 Urban Range, 40 kWh",
+    "en": "Evolution 120 Urban Range, 40 kWh"
    },
-   "preis": 27690,
-   "batterie": null,
+   "preis": 26290,
+   "batterie": 40,
    "reichweite": null,
-   "quelle": "https://www.renault.de/elektromodelle/renault-4-oo.html",
+   "quelle": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26.html",
    "gelesen": "2026-10-19",
-   "bafa": 1241,
+   "bafa": 3179,
    "kba": [
-    274,
-    255,
-    342,
-    490,
-    493,
-    527,
-    571,
-    552,
-    407
+    434,
+    543,
+    840,
+    870,
+    818,
+    1066,
+    1066,
+    754,
+    722,
+    1089,
+    914
    ],
-   "kba_summe": 3911
+   "kba_summe": 9116
   },
   {
-   "id": "opel-corsa",
-   "marke": "Opel",
-   "name": "Corsa Electric",
+   "id": "leapmotor-b10",
+   "marke": "Leapmotor",
+   "name": "B10",
+   "antrieb": "bev",
+   "version": {
+    "de": "B10, Einstiegsversion",
+    "en": "B10, entry version"
+   },
+   "preis": 32900,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": "https://www.leapmotor.net/de-de/modelle/b10",
+   "gelesen": "2026-10-19",
+   "bafa": 3167,
+   "kba": [
+    208,
+    297,
+    298,
+    424,
+    303,
+    358,
+    415,
+    714,
+    1054,
+    1457,
+    1119
+   ],
+   "kba_summe": 6647
+  },
+  {
+   "id": "cupra-tavascan",
+   "marke": "Cupra",
+   "name": "Tavascan",
+   "antrieb": "bev",
+   "version": {
+    "de": "Tavascan Endurance, 58 kWh",
+    "en": "Tavascan Endurance, 58 kWh"
+   },
+   "preis": 49900,
+   "batterie": 58,
+   "reichweite": 441,
+   "quelle": "https://www.cupraofficial.de/content/dam/countries/de/cupra-website/pdf/preisliste/cars-models-pricelist-KR1-NA-NA-NA.pdf",
+   "gelesen": "2026-10-19",
+   "bafa": 2943,
+   "kba": [
+    826,
+    462,
+    1936,
+    1415,
+    1370,
+    2159,
+    1059,
+    516,
+    687,
+    2784,
+    2478
+   ],
+   "kba_summe": 15692
+  },
+  {
+   "id": "ford-explorer",
+   "marke": "Ford",
+   "name": "Explorer",
+   "antrieb": "bev",
+   "version": {
+    "de": "Explorer Style, 58 kWh",
+    "en": "Explorer Style, 58 kWh"
+   },
+   "preis": 39900,
+   "batterie": 58,
+   "reichweite": 444,
+   "quelle": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/PL_Ford_Explorer_g%C3%BCltig_ab_01.04.2026_Bestellnummer_DE20260121_final_s.pdf",
+   "gelesen": "2026-10-19",
+   "bafa": 2901,
+   "kba": [
+    377,
+    603,
+    897,
+    877,
+    523,
+    1172,
+    1767,
+    1514,
+    1010,
+    1114,
+    1201
+   ],
+   "kba_summe": 11055
+  },
+  {
+   "id": "byd-seal-u-dmi",
+   "marke": "BYD",
+   "name": "Seal U DM-i",
+   "antrieb": "phev",
+   "version": null,
+   "preis": null,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": null,
+   "gelesen": null,
+   "bafa": 2831,
+   "kba": [
+    458,
+    852,
+    959,
+    1042,
+    1230,
+    1782,
+    1821,
+    1280,
+    1867,
+    1413,
+    2538
+   ],
+   "kba_summe": 15242
+  },
+  {
+   "id": "ford-puma",
+   "marke": "Ford",
+   "name": "Puma Gen-E",
+   "antrieb": "bev",
+   "version": {
+    "de": "Puma Gen-E, 46,8 kWh",
+    "en": "Puma Gen-E, 46.8 kWh"
+   },
+   "preis": 36900,
+   "batterie": 46.8,
+   "reichweite": 419,
+   "quelle": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_pumaGen-E-16.07.2026.pdf",
+   "gelesen": "2026-10-19",
+   "bafa": 2549,
+   "kba": [
+    113,
+    360,
+    512,
+    597,
+    297,
+    757,
+    954,
+    974,
+    705,
+    631,
+    580
+   ],
+   "kba_summe": 6480
+  },
+  {
+   "id": "mg4-urban",
+   "marke": "MG",
+   "name": "MG4 Urban",
    "antrieb": "bev",
    "version": null,
    "preis": null,
@@ -649,19 +611,48 @@
    "reichweite": null,
    "quelle": null,
    "gelesen": null,
-   "bafa": 1228,
+   "bafa": 2506,
    "kba": [
-    497,
-    545,
-    842,
-    678,
-    660,
-    797,
-    735,
-    718,
-    637
+    20,
+    20,
+    110,
+    284,
+    381,
+    728,
+    1212,
+    661,
+    1021,
+    181,
+    70
    ],
-   "kba_summe": 6109
+   "kba_summe": 4688
+  },
+  {
+   "id": "fiat-grande-panda",
+   "marke": "Fiat",
+   "name": "Grande Panda Elektro",
+   "antrieb": "bev",
+   "version": null,
+   "preis": null,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": null,
+   "gelesen": null,
+   "bafa": 2397,
+   "kba": [
+    244,
+    250,
+    235,
+    324,
+    487,
+    555,
+    659,
+    620,
+    512,
+    504,
+    727
+   ],
+   "kba_summe": 5117
   },
   {
    "id": "skoda-enyaq",
@@ -677,7 +668,7 @@
    "reichweite": 455,
    "quelle": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
    "gelesen": "2026-10-19",
-   "bafa": 1188,
+   "bafa": 2264,
    "kba": [
     1841,
     2308,
@@ -687,42 +678,16 @@
     3383,
     2868,
     2140,
-    2852
+    2852,
+    2882,
+    1031
    ],
-   "kba_summe": 24344
+   "kba_summe": 28257
   },
   {
-   "id": "hyundai-kona",
-   "marke": "Hyundai",
-   "name": "Kona Elektro",
-   "antrieb": "bev",
-   "version": {
-    "de": "Kona Elektro Select, 49 kWh",
-    "en": "Kona Elektro Select, 49 kWh"
-   },
-   "preis": 38340,
-   "batterie": 49,
-   "reichweite": 380,
-   "quelle": "https://www.hyundai.com/de/de/modelle/kona-elektro/varianten-und-preise.html",
-   "gelesen": "2026-10-19",
-   "bafa": 1084,
-   "kba": [
-    444,
-    431,
-    522,
-    657,
-    572,
-    733,
-    749,
-    725,
-    546
-   ],
-   "kba_summe": 5379
-  },
-  {
-   "id": "mg4-urban",
-   "marke": "MG",
-   "name": "MG4 Urban",
+   "id": "byd-dolphin-surf",
+   "marke": "BYD",
+   "name": "Dolphin Surf",
    "antrieb": "bev",
    "version": null,
    "preis": null,
@@ -730,19 +695,105 @@
    "reichweite": null,
    "quelle": null,
    "gelesen": null,
-   "bafa": 932,
+   "bafa": 2258,
    "kba": [
-    20,
-    20,
-    110,
-    284,
-    381,
-    728,
-    1212,
-    661,
-    1021
+    833,
+    1220,
+    409,
+    532,
+    504,
+    485,
+    360,
+    295,
+    383,
+    483,
+    911
    ],
-   "kba_summe": 4437
+   "kba_summe": 6415
+  },
+  {
+   "id": "opel-corsa",
+   "marke": "Opel",
+   "name": "Corsa Electric",
+   "antrieb": "bev",
+   "version": null,
+   "preis": null,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": null,
+   "gelesen": null,
+   "bafa": 2008,
+   "kba": [
+    497,
+    545,
+    842,
+    678,
+    660,
+    797,
+    735,
+    718,
+    637,
+    541,
+    823
+   ],
+   "kba_summe": 7473
+  },
+  {
+   "id": "renault-4",
+   "marke": "Renault",
+   "name": "Renault 4",
+   "antrieb": "bev",
+   "version": {
+    "de": "Renault 4, Einstiegspreis",
+    "en": "Renault 4, entry price"
+   },
+   "preis": 27690,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": "https://www.renault.de/elektromodelle/renault-4-oo.html",
+   "gelesen": "2026-10-19",
+   "bafa": 1994,
+   "kba": [
+    274,
+    255,
+    342,
+    490,
+    493,
+    527,
+    571,
+    552,
+    407,
+    494,
+    623
+   ],
+   "kba_summe": 5028
+  },
+  {
+   "id": "volvo-ex30",
+   "marke": "Volvo",
+   "name": "EX30",
+   "antrieb": "bev",
+   "version": null,
+   "preis": null,
+   "batterie": null,
+   "reichweite": null,
+   "quelle": null,
+   "gelesen": null,
+   "bafa": 1888,
+   "kba": [
+    274,
+    341,
+    484,
+    448,
+    386,
+    708,
+    798,
+    562,
+    1058,
+    1591,
+    1064
+   ],
+   "kba_summe": 7714
   },
   {
    "id": "kia-ev4",
@@ -758,7 +809,7 @@
    "reichweite": null,
    "quelle": "https://www.kia.com/de/modelle/ev4/entdecken/",
    "gelesen": "2026-10-19",
-   "bafa": 883,
+   "bafa": 1856,
    "kba": [
     67,
     225,
@@ -768,34 +819,41 @@
     480,
     786,
     640,
-    796
+    796,
+    713,
+    452
    ],
-   "kba_summe": 4459
+   "kba_summe": 5624
   },
   {
-   "id": "volvo-ex30",
-   "marke": "Volvo",
-   "name": "EX30",
+   "id": "hyundai-kona",
+   "marke": "Hyundai",
+   "name": "Kona Elektro",
    "antrieb": "bev",
-   "version": null,
-   "preis": null,
-   "batterie": null,
-   "reichweite": null,
-   "quelle": null,
-   "gelesen": null,
-   "bafa": 777,
+   "version": {
+    "de": "Kona Elektro Select, 49 kWh",
+    "en": "Kona Elektro Select, 49 kWh"
+   },
+   "preis": 38340,
+   "batterie": 49,
+   "reichweite": 380,
+   "quelle": "https://www.hyundai.com/de/de/modelle/kona-elektro/varianten-und-preise.html",
+   "gelesen": "2026-10-19",
+   "bafa": 1838,
    "kba": [
-    274,
-    341,
-    484,
-    448,
-    386,
-    708,
-    798,
-    562,
-    1058
+    444,
+    431,
+    522,
+    657,
+    572,
+    733,
+    749,
+    725,
+    546,
+    517,
+    364
    ],
-   "kba_summe": 5059
+   "kba_summe": 6260
   }
  ]
 }

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Baut src/data/modelle.json: Modelle × Listenpreis (Herstellerquelle, datiert) × Neuzulassungen KBA FZ10 je Monat
-× Bewilligungen der E-Auto-Förderung (BAFA-Statistik, Stand 1. Oktober 2026).
+× Bewilligungen der E-Auto-Förderung (BAFA-Statistik, Stand 1. Dezember 2026).
 
 Rejouable :  python3 scripts/build-modelle.py
 Entrées :
@@ -8,8 +8,9 @@ Entrées :
                                    Blatt « FZ 10.1 », Spalte 3 Monat ; BEV Spalte 36, PHEV Spalte 27 (0-basiert ab Spalte A).
   research/preise-lot-*.json       Listenpreise (UVP/UPE inkl. 19 % MwSt.) aus Preislisten und Modellseiten der Hersteller,
                                    mit URL, Lesedatum und wörtlichem Zitat. Ohne lesbare Herstellerquelle: preis null.
-  BAFA                             Bewilligungen je Modell aus research/bafa/statistik-2026-10-01.txt (PDF des BAFA),
-                                   unten als Summe der Varianten eingetragen ; die Varianten stehen im Kommentar.
+  BAFA                             Bewilligungen je Modellreihe aus research/bafa/statistik-2026-12-01.txt (PDF des BAFA,
+                                   Abschnitt 7.3, seit Dezember schon je Modellreihe zusammengefasst ; Spalte BEV, beim
+                                   Seal U DM-i Spalte PHEV). Im Bericht vom 1. Oktober zählte das BAFA noch Varianten einzeln (statistik-2026-10-01.txt).
 """
 import glob
 import json
@@ -24,42 +25,38 @@ SITE = os.path.dirname(HIER)
 
 # id, Marke, Name, Antrieb, (KBA-Marke, KBA-Modellreihe), BAFA-Bewilligungen, Muster für den Preis (modele im Preis-JSON)
 MODELLE = [
-    ('tesla-model-y', 'Tesla', 'Model Y', 'bev', ('TESLA', 'MODEL Y'), 8297, r'Model Y'),
-    ('tesla-model-3', 'Tesla', 'Model 3', 'bev', ('TESLA', 'MODEL 3'), 3845, r'Model 3'),
-    # ELROQ 85 2 097 + 60 1 567 + 50 1 212 + RS 602 + 85X 232
-    ('skoda-elroq', 'Skoda', 'Elroq', 'bev', ('SKODA', 'ELROQ'), 5710, r'Elroq'),
-    # ENYAQ 85 594 + 60 270 + RS 253 + 85X 71
-    ('skoda-enyaq', 'Skoda', 'Enyaq', 'bev', ('SKODA', 'ENYAQ'), 1188, r'Enyaq'),
-    ('leapmotor-t03', 'Leapmotor', 'T03', 'bev', ('LEAPMOTOR', 'T03'), 3561, r'T03'),
-    ('leapmotor-b10', 'Leapmotor', 'B10', 'bev', ('LEAPMOTOR', 'B10'), 1268, r'B10'),
-    ('hyundai-inster', 'Hyundai', 'Inster', 'bev', ('HYUNDAI', 'INSTER'), 3337, r'Inster'),
-    ('hyundai-kona', 'Hyundai', 'Kona Elektro', 'bev', ('HYUNDAI', 'KONA'), 1084, r'Kona'),
-    # iX1 eDrive20 2 518 + xDrive30 421 ; KBA zählt den iX1 in der Reihe X1 (Spalte BEV)
-    ('bmw-ix1', 'BMW', 'iX1', 'bev', ('BMW', 'X1'), 2939, r'iX1'),
-    # KBA-Reihe C3 (BEV) enthält ë-C3 ; der ë-C3 Aircross steht beim BAFA getrennt (1 070)
-    ('citroen-e-c3', 'Citroën', 'ë-C3', 'bev', ('CITROEN', 'C3'), 2513, r'ë-C3(?! Aircross)|e-C3(?! Aircross)'),
-    ('dacia-spring', 'Dacia', 'Spring', 'bev', ('DACIA', 'SPRING'), 2402, r'Spring'),
-    ('fiat-500e', 'Fiat', '500e', 'bev', ('FIAT', '500'), 2137, r'500e|500 Elektro'),
-    ('fiat-grande-panda', 'Fiat', 'Grande Panda Elektro', 'bev', ('FIAT', 'GRANDE PANDA'), 1325, r'Panda'),
-    ('renault-5', 'Renault', 'Renault 5', 'bev', ('RENAULT', 'R5'), 1963, r'Renault 5\b|\bR5\b'),
-    ('renault-twingo', 'Renault', 'Twingo', 'bev', ('RENAULT', 'TWINGO'), 1257, r'Twingo'),
-    ('renault-4', 'Renault', 'Renault 4', 'bev', ('RENAULT', 'R4'), 1241, r'Renault 4\b|\bR4\b'),
-    ('kia-ev3', 'Kia', 'EV3', 'bev', ('KIA', 'EV3'), 1934, r'EV3'),
-    ('kia-ev2', 'Kia', 'EV2', 'bev', ('KIA', 'EV2'), 1443, r'EV2'),
-    ('kia-ev4', 'Kia', 'EV4', 'bev', ('KIA', 'EV4'), 883, r'EV4'),
-    # ID.3 PRO 1 863 + PURE 1 013 + PRO S 252 + NEO 140 kW 125 + GTX 105 + NEO 125 kW 79 + GTX PERF. 64 + NEO 170 kW 39 + 1
-    ('vw-id3', 'Volkswagen', 'ID.3', 'bev', ('VW', 'ID.3'), 3541, r'ID\.3'),
+    ('tesla-model-y', 'Tesla', 'Model Y', 'bev', ('TESLA', 'MODEL Y'), 14808, r'Model Y'),
+    ('tesla-model-3', 'Tesla', 'Model 3', 'bev', ('TESLA', 'MODEL 3'), 7167, r'Model 3'),
+    ('skoda-elroq', 'Skoda', 'Elroq', 'bev', ('SKODA', 'ELROQ'), 10053, r'Elroq'),
+    ('skoda-enyaq', 'Skoda', 'Enyaq', 'bev', ('SKODA', 'ENYAQ'), 2264, r'Enyaq'),
+    ('leapmotor-t03', 'Leapmotor', 'T03', 'bev', ('LEAPMOTOR', 'T03'), 5664, r'T03'),
+    ('leapmotor-b10', 'Leapmotor', 'B10', 'bev', ('LEAPMOTOR', 'B10'), 3167, r'B10'),
+    ('hyundai-inster', 'Hyundai', 'Inster', 'bev', ('HYUNDAI', 'INSTER'), 5139, r'Inster'),
+    ('hyundai-kona', 'Hyundai', 'Kona Elektro', 'bev', ('HYUNDAI', 'KONA'), 1838, r'Kona'),
+    # KBA zählt den iX1 in der Reihe X1 (Spalte BEV)
+    ('bmw-ix1', 'BMW', 'iX1', 'bev', ('BMW', 'X1'), 5327, r'iX1'),
+    # KBA-Reihe C3 (BEV) enthält ë-C3 ; der ë-C3 Aircross steht beim BAFA getrennt (1 124)
+    ('citroen-e-c3', 'Citroën', 'ë-C3', 'bev', ('CITROEN', 'C3'), 5872, r'ë-C3(?! Aircross)|e-C3(?! Aircross)'),
+    ('dacia-spring', 'Dacia', 'Spring', 'bev', ('DACIA', 'SPRING'), 5740, r'Spring'),
+    ('fiat-500e', 'Fiat', '500e', 'bev', ('FIAT', '500'), 3562, r'500e|500 Elektro'),
+    ('fiat-grande-panda', 'Fiat', 'Grande Panda Elektro', 'bev', ('FIAT', 'GRANDE PANDA'), 2397, r'Panda'),
+    ('renault-5', 'Renault', 'Renault 5', 'bev', ('RENAULT', 'R5'), 3179, r'Renault 5\b|\bR5\b'),
+    ('renault-twingo', 'Renault', 'Twingo', 'bev', ('RENAULT', 'TWINGO'), 3321, r'Twingo'),
+    ('renault-4', 'Renault', 'Renault 4', 'bev', ('RENAULT', 'R4'), 1994, r'Renault 4\b|\bR4\b'),
+    ('kia-ev3', 'Kia', 'EV3', 'bev', ('KIA', 'EV3'), 3458, r'EV3'),
+    ('kia-ev2', 'Kia', 'EV2', 'bev', ('KIA', 'EV2'), 3377, r'EV2'),
+    ('kia-ev4', 'Kia', 'EV4', 'bev', ('KIA', 'EV4'), 1856, r'EV4'),
+    ('vw-id3', 'Volkswagen', 'ID.3', 'bev', ('VW', 'ID.3'), 5937, r'ID\.3'),
     # Cupra zählt das KBA unter SEAT
-    ('cupra-tavascan', 'Cupra', 'Tavascan', 'bev', ('SEAT', 'TAVASCAN'), 1687, r'Tavascan'),
-    # BORN 170/60 1 172 + 140/58 566 + 150/60 559 + 170/79 342 + 240/79 156 + 170/77 11
-    ('cupra-born', 'Cupra', 'Born', 'bev', ('SEAT', 'BORN'), 2806, r'Born'),
-    ('ford-explorer', 'Ford', 'Explorer', 'bev', ('FORD', 'EXPLORER'), 1543, r'Explorer'),
-    ('ford-puma', 'Ford', 'Puma Gen-E', 'bev', ('FORD', 'PUMA'), 1338, r'Puma'),
-    ('byd-dolphin-surf', 'BYD', 'Dolphin Surf', 'bev', ('BYD', 'DOLPHIN SURF'), 1388, r'Dolphin Surf'),
-    ('byd-seal-u-dmi', 'BYD', 'Seal U DM-i', 'phev', ('BYD', 'SEAL U'), 1436, r'Seal U'),
-    ('opel-corsa', 'Opel', 'Corsa Electric', 'bev', ('OPEL', 'CORSA'), 1228, r'Corsa'),
-    ('mg4-urban', 'MG', 'MG4 Urban', 'bev', ('MG ROEWE', '4'), 932, r'MG4 Urban'),
-    ('volvo-ex30', 'Volvo', 'EX30', 'bev', ('VOLVO', 'EX30'), 777, r'EX30'),
+    ('cupra-tavascan', 'Cupra', 'Tavascan', 'bev', ('SEAT', 'TAVASCAN'), 2943, r'Tavascan'),
+    ('cupra-born', 'Cupra', 'Born', 'bev', ('SEAT', 'BORN'), 4760, r'Born'),
+    ('ford-explorer', 'Ford', 'Explorer', 'bev', ('FORD', 'EXPLORER'), 2901, r'Explorer'),
+    ('ford-puma', 'Ford', 'Puma Gen-E', 'bev', ('FORD', 'PUMA'), 2549, r'Puma'),
+    ('byd-dolphin-surf', 'BYD', 'Dolphin Surf', 'bev', ('BYD', 'DOLPHIN SURF'), 2258, r'Dolphin Surf'),
+    ('byd-seal-u-dmi', 'BYD', 'Seal U DM-i', 'phev', ('BYD', 'SEAL U'), 2831, r'Seal U'),
+    ('opel-corsa', 'Opel', 'Corsa Electric', 'bev', ('OPEL', 'CORSA'), 2008, r'Corsa'),
+    ('mg4-urban', 'MG', 'MG4 Urban', 'bev', ('MG ROEWE', '4'), 2506, r'MG4 Urban'),
+    ('volvo-ex30', 'Volvo', 'EX30', 'bev', ('VOLVO', 'EX30'), 1888, r'EX30'),
 ]
 
 # Bezeichnung der Version zum Listenpreis, wie in der Herstellerquelle (de, en)
@@ -126,11 +123,11 @@ def main():
         })
     out.sort(key=lambda x: -x['bafa'])
     daten = {
-        '_quelle': 'Generiert von scripts/build-modelle.py. KBA FZ10 (Datenlizenz Deutschland – Namensnennung 2.0, © Kraftfahrt-Bundesamt), BAFA-Statistik vom 1. Oktober 2026, Listenpreise der Hersteller.',
+        '_quelle': 'Generiert von scripts/build-modelle.py. KBA FZ10 (Datenlizenz Deutschland – Namensnennung 2.0, © Kraftfahrt-Bundesamt), BAFA-Statistik vom 1. Dezember 2026, Listenpreise der Hersteller.',
         'kba_bis_monat': letzter,
         'kba_bis_text': {'de': f'{MONATE[letzter - 1]} 2026', 'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][letzter - 1] + ' 2026'},
-        'kba_veroeffentlicht': '2026-10-07',
-        'bafa_stand': '2026-10-01',
+        'kba_veroeffentlicht': '2026-12-07',
+        'bafa_stand': '2026-12-01',
         'preise_gelesen': '2026-10-19',
         'modelle': out,
     }

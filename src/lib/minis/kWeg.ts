@@ -25,7 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Höchstbetrag je Stellplatz', 'Maximum per space'), eur(je, l)],
         [T(l, 'Alle Stellplätze ausgebaut, höchstens', 'All spaces fitted, at most'), moeglich ? eur(v.s * je, l) : eur(0, l)],
       ],
-      note: T(l, `Gebäude mit mindestens ${W.mph_min_wohneinheiten} Wohneinheiten; Antrag bis ${dat(W.mph_antrag_bis, l)}. Die Beträge sind Obergrenzen, gezahlt wird höchstens der Anteil der förderfähigen Kosten.`, `Buildings with at least ${W.mph_min_wohneinheiten} homes; apply by ${dat(W.mph_antrag_bis, l)}. The amounts are caps; at most the eligible share of the costs is paid.`),
+      note: T(l, `Gebäude mit mindestens ${W.mph_min_wohneinheiten} Wohneinheiten; Anträge waren bis ${dat(W.mph_weg_antrag_ende, l)} (Eigentümergemeinschaften) bzw. ${dat(W.mph_antrag_bis, l)} möglich, seitdem ist keine Einreichung mehr möglich. Die Beträge sind Obergrenzen, gezahlt wird höchstens der Anteil der förderfähigen Kosten.`, `Buildings with at least ${W.mph_min_wohneinheiten} homes; applications were possible until ${dat(W.mph_weg_antrag_ende, l)} (owners’ associations) or ${dat(W.mph_antrag_bis, l)}, and none can be submitted now. The amounts are caps; at most the eligible share of the costs is paid.`),
     };
   },
 });

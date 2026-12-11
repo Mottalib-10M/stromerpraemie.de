@@ -1,6 +1,10 @@
 /** Gemeinsame Bausteine der Rechner: Rechenzeilen, Ergebnis-Kopf, Rechenweg, Aktionen (Kopieren, Link, Drucken). */
 import { useEffect, useRef, useState } from 'react';
 import { formatMoney, formatPercent, formatNumber } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+import { monatsName, teile } from '../../lib/engine/datum';
+/** Monat der letzten Relecture der Rechtswerte (params retrieved_at), z. B. « Dezember 2026 ». */
+const stand = (l: L) => `${monatsName(teile(P.retrieved_at)[1], l)} ${teile(P.retrieved_at)[0]}`;
 
 export type L = 'de' | 'en';
 export const tx = <A,>(l: L, de: A, en: A): A => (l === 'en' ? en : de);
@@ -97,7 +101,7 @@ export function Kopf({ label, wert, unter }: { label: string; wert: string; unte
 export function Hinweis({ lang, methodHref, text }: { lang: L; methodHref?: string; text?: string }) {
   return (
     <p className="mt-3 text-xs text-navy-600">
-      {text ?? tx(lang, 'Schätzung nach der Förderrichtlinie vom 19. Mai 2026, Stand Oktober 2026, keine Beratung. Verbindlich ist allein der Zuwendungsbescheid des BAFA; ein Rechtsanspruch besteht nicht. ', 'Estimate under the funding guideline of 19 May 2026 as of October 2026, not advice. Only the BAFA grant decision is binding, and there is no legal entitlement. ')}
+      {text ?? tx(lang, `Schätzung nach der Förderrichtlinie vom 19. Mai 2026, Stand ${stand('de')}, keine Beratung. Verbindlich ist allein der Zuwendungsbescheid des BAFA; ein Rechtsanspruch besteht nicht. `, `Estimate under the funding guideline of 19 May 2026 as of ${stand('en')}, not advice. Only the BAFA grant decision is binding, and there is no legal entitlement. `)}
       {methodHref && <a className="underline" href={methodHref}>{tx(lang, 'So rechnen wir', 'How we calculate')}</a>}
     </p>
   );

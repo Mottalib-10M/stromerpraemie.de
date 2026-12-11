@@ -69,7 +69,7 @@ export default function KfzRechner({ lang = 'de', methodHref, preset = {} }: Pro
             ...(bev && b.befreit ? [{ label: tx(lang, 'Ersparnis bis zum Ende der Befreiung', 'Saving until the exemption ends'), value: f.eur(ersparnis), strong: true }] : []),
             { label: tx(lang, 'Zahlung', 'Payment'), value: steuer > K.halbjahr_ab_eur ? tx(lang, 'jährlich, halbjährlich möglich', 'yearly, half-yearly possible') : tx(lang, 'jährlich im Voraus', 'yearly in advance'), muted: true },
           ]} />
-          <Hinweis lang={lang} methodHref={methodHref} text={tx(lang, 'Schätzung nach §§ 3d und 9 KraftStG; festgesetzt wird die Steuer vom Hauptzollamt. ', 'Estimate under sections 3d and 9 KraftStG; the main customs office sets the tax. ')} />
+          <Hinweis lang={lang} methodHref={methodHref} text={tx(lang, 'Berechnung nach §§ 3d und 9 KraftStG; festgesetzt wird die Steuer vom Hauptzollamt. ', 'Calculated under sections 3d and 9 KraftStG; the main customs office sets the tax. ')} />
           <Rechenweg lang={lang} steps={steps} />
           <Aktionen lang={lang} text={() => tx(lang, `Kfz-Steuer: ${f.eur2(steuer)} im Jahr`, `Vehicle tax: ${f.eur2(steuer)} a year`)} />
         </div>

@@ -2,6 +2,7 @@ import { defineGuide } from '../../lib/guide-types';
 import { foerderung, fristen } from '../../lib/engine/foerderung';
 import { plusMonate, minusTag, datumText } from '../../lib/engine/datum';
 import { P, DE, EN } from '../../lib/fmt';
+import S from '../../data/bafa-statistik.json';
 
 /**
  * Leasing: förderfähig wie Kauf; Antrag stellt der Halter (Leasingnehmer, wenn er eingetragen ist); Haltedauer
@@ -15,7 +16,7 @@ const laufzeiten = [24, 36, 48];
 const zul = '2026-11-03';
 const haltenBis = fristen(zul).haltenBis;
 const rueckgabe36 = minusTag(plusMonate('2026-11-05', 36));
-const LEASING = 48462, KAUF = 49328; // BAFA-Statistik, Stand 1.10.2026 (src/data/bafa-statistik.json)
+const LEASING = S.erwerb.leasing, KAUF = S.erwerb.kauf; // BAFA-Statistik (src/data/bafa-statistik.json)
 
 export default defineGuide({
   id: 'leasing',
@@ -42,7 +43,7 @@ export default defineGuide({
     ],
     body: (h) => `
 <h2>Leasing ist bei der Förderung gleichgestellt</h2>
-<p>Die ${h.src('richtlinie', 'Förderrichtlinie')} fördert Neuwagen, die gekauft oder geleast werden. Das ${h.src('bafaFaq', 'BAFA')} sagt dazu nur, dass das Fahrzeug über Kauf oder Leasing erworben werden muss; Kreditkonditionen und andere Erwerbsbedingungen spielen keine Rolle. Die ${h.src('bafaStatistik', 'Statistik vom Oktober 2026')} zeigt, wie verbreitet Leasing ist:</p>
+<p>Die ${h.src('richtlinie', 'Förderrichtlinie')} fördert Neuwagen, die gekauft oder geleast werden. Das ${h.src('bafaFaq', 'BAFA')} sagt dazu nur, dass das Fahrzeug über Kauf oder Leasing erworben werden muss; Kreditkonditionen und andere Erwerbsbedingungen spielen keine Rolle. Die ${h.src('bafaStatistik', `Statistik vom ${datumText(S.stand, 'de')}`)} zeigt, wie verbreitet Leasing ist:</p>
 ${h.table(['Erwerbsart', 'Bewilligungen', 'Anteil'], [
   ['Kauf', h.num(KAUF), h.pct(KAUF / h.P.foerderung.bewilligungen)],
   ['Leasing', h.num(LEASING), h.pct(LEASING / h.P.foerderung.bewilligungen)],
@@ -105,7 +106,7 @@ ${h.table(['Haushaltseinkommen', 'Kinder', 'Förderung', `Je Monat über ${h.P.f
     ],
     body: (h) => `
 <h2>Leasing is treated the same</h2>
-<p>The ${h.src('richtlinie', 'funding guideline')} funds new cars that are bought or leased. ${h.src('bafaFaq', 'BAFA')} only says the vehicle must be acquired by purchase or lease; loan terms and other conditions play no part. The ${h.src('bafaStatistik', 'October 2026 statistics')} show how common leasing is:</p>
+<p>The ${h.src('richtlinie', 'funding guideline')} funds new cars that are bought or leased. ${h.src('bafaFaq', 'BAFA')} only says the vehicle must be acquired by purchase or lease; loan terms and other conditions play no part. The ${h.src('bafaStatistik', `statistics of ${datumText(S.stand, 'en')}`)} show how common leasing is:</p>
 ${h.table(['Acquisition', 'Approvals', 'Share'], [
   ['Purchase', h.num(KAUF), h.pct(KAUF / h.P.foerderung.bewilligungen)],
   ['Lease', h.num(LEASING), h.pct(LEASING / h.P.foerderung.bewilligungen)],

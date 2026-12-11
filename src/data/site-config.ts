@@ -10,7 +10,10 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date « mis à jour » = dernier commit qui touche src/ (scripts/date-maj.mjs, lancé en prebuild ; MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Date de mise en ligne, fixe (schema.org datePublished). */
+export const SITE_PUBLISHED = '2026-10-19';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber von Rechnern zur E-Auto-Förderung: Zuschuss je Haushalt, Nettopreis je Modell, THG-Prämie und Kfz-Steuer", "en": "Publisher of calculators for Germany's EV grant: amount per household, net price per model, GHG quota payout and vehicle tax"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners rechnet die E-Auto-Förderung nach dem Wortlaut der Förderrichtlinie vom 19. Mai 2026 nach: Durchschnitt der zwei letzten Steuerbescheide je Partner, Einkommensstufen, Kinder, Antriebsart. Dazu kommen die Bewilligungszahlen des Programms und die Neuzulassungen des Kraftfahrt-Bundesamts je Modell. Wir verkaufen keine Autos und vermitteln keine Verträge.", "en": "Radif Partners works through Germany's EV grant exactly as the funding guideline of 19 May 2026 words it: the average of each partner's last two tax assessments, income bands, children and drive type, alongside the programme's approval statistics and the Federal Motor Transport Authority's registrations per model. We sell no cars and broker no contracts."};
